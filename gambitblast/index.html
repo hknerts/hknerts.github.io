@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gambit Blast: match chess pieces, unleash attacks</title>
+<meta name="description" content="A match-3 puzzle game where every match is a chess attack. 1,000 levels, nine kings, no timer.">
+<meta property="og:title" content="Gambit Blast"><meta property="og:description" content="Match chess pieces. Unleash attacks!"><meta property="og:image" content="https://hknerts.github.io/gambitblast/assets/share.jpg"><meta property="og:url" content="https://hknerts.github.io/gambitblast/"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#c9a4ef"><link rel="icon" href="assets/icon.png"><link rel="apple-touch-icon" href="assets/icon.png">
+<link rel="preload" href="assets/fredoka.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css?v=3"></head>
+<body>
+<header class="hero"><div class="cols">
+  <div class="pitch">
+    <h1><img src="assets/logo.svg" width="360" height="250" alt="Gambit Blast"></h1>
+    <p class="lead">Line up three chess pieces and they attack, each in its own way.</p>
+    <p class="soon">Coming soon to iPhone, iPad and Android</p>
+    <button class="watch" type="button" data-play><svg width="16" height="18" viewBox="0 0 34 38" aria-hidden="true"><path d="M7 5v28l22-14z" fill="#fff" stroke="#fff" stroke-width="6" stroke-linejoin="round"/></svg>Play trailer</button>
+    <div class="sill" aria-hidden="true"><img src="assets/pawn.webp" width="200" height="200" alt=""><img src="assets/knight.webp" width="200" height="200" alt=""><img src="assets/bishop.webp" width="200" height="200" alt=""><img src="assets/rook.webp" width="200" height="200" alt=""><img src="assets/queen.webp" width="200" height="200" alt=""></div>
+  </div>
+  <div class="phone">
+    <img src="assets/trailer.jpg" width="590" height="1279" alt="">
+    <button class="play" type="button" data-play><i><svg width="40%" viewBox="0 0 34 38" aria-hidden="true"><path d="M7 5v28l22-14z" fill="#fff" stroke="#fff" stroke-width="6" stroke-linejoin="round"/></svg></i><span>Play trailer</span></button>
+  </div>
+</div></header>
+<main>
+<section class="attacks"><div class="wrap">
+  <div class="copy">
+    <h2>Every match is a chess attack</h2>
+    <p>Pick a piece and see where it strikes. In the game you see every hit before you let go.</p>
+    <div class="picker" role="group" aria-label="Choose a piece">
+        <button type="button" data-p="pawn" style="--c:#46bd2c" aria-pressed="false"><img src="assets/pawn.webp" width="200" height="200" alt="">Pawn</button>
+        <button type="button" data-p="knight" style="--c:#1f6cf0" aria-pressed="false"><img src="assets/knight.webp" width="200" height="200" alt="">Knight</button>
+        <button type="button" data-p="bishop" style="--c:#a42fdd" aria-pressed="false"><img src="assets/bishop.webp" width="200" height="200" alt="">Bishop</button>
+        <button type="button" data-p="rook" style="--c:#ffc61e" aria-pressed="false"><img src="assets/rook.webp" width="200" height="200" alt="">Rook</button>
+        <button type="button" data-p="queen" style="--c:#d9281a" aria-pressed="false"><img src="assets/queen.webp" width="200" height="200" alt="">Queen</button>
+    </div>
+    <p class="says" id="says" aria-live="polite"></p>
+  </div>
+  <div class="board" aria-hidden="true"><div class="grid" id="grid"></div><svg class="rays" id="rays" viewBox="0 0 7 7"></svg></div>
+</div></section>
+<section class="kings"><div class="wrap">
+  <h2>Nine kings, nine dirty tricks</h2>
+  <p class="intro">The Shadow King has taken the White Kingdom. Win it back land by land, across 1,000 levels. From level 101 on, a new king changes the rules every hundred levels.</p>
+  <ul>
+      <li><img src="assets/king-2.webp" width="180" height="180" alt="" loading="lazy"><div><h3>Moon King</h3><p>Calls ghosts that only sometimes can be hit.</p></div></li>
+      <li><img src="assets/king-3.webp" width="180" height="180" alt="" loading="lazy"><div><h3>Sand King</h3><p>Dives into the sand and comes up somewhere else.</p></div></li>
+      <li><img src="assets/king-4.webp" width="180" height="180" alt="" loading="lazy"><div><h3>Frost King</h3><p>Freezes your pieces where they stand.</p></div></li>
+      <li><img src="assets/king-5.webp" width="180" height="180" alt="" loading="lazy"><div><h3>Mirror King</h3><p>Trades places with his own reflection.</p></div></li>
+      <li><img src="assets/king-6.webp" width="180" height="180" alt="" loading="lazy"><div><h3>Wizard King</h3><p>Puts your pieces in chains.</p></div></li>
+      <li><img src="assets/king-7.webp" width="180" height="180" alt="" loading="lazy"><div><h3>Vine King</h3><p>Lets his vines grow over the board.</p></div></li>
+      <li><img src="assets/king-8.webp" width="180" height="180" alt="" loading="lazy"><div><h3>Pirate King</h3><p>Shoots your pieces, the golden ones first.</p></div></li>
+      <li><img src="assets/king-9.webp" width="180" height="180" alt="" loading="lazy"><div><h3>Clockwork King</h3><p>Turns gravity upside down.</p></div></li>
+      <li><img src="assets/king-10.webp" width="180" height="180" alt="" loading="lazy"><div><h3>Shadow King</h3><p>Uses the powers of all the others.</p></div></li>
+  </ul>
+</div></section>
+<section class="screens"><div class="wrap">
+  <h2>Think as long as you like</h2>
+  <div class="shots">
+    <figure><div class="phone"><img src="assets/shot-board.webp" width="600" height="1304" alt="Knights strike a row of black rooks and their king" loading="lazy"></div><figcaption>One good match can hit enemies all over the board.</figcaption></figure>
+    <figure><div class="phone"><img src="assets/shot-boss.webp" width="600" height="1304" alt="A boss level with a black king in the middle of the board" loading="lazy"></div><figcaption>There is no timer. Only moves, and a king to corner.</figcaption></figure>
+    <figure><div class="phone"><img src="assets/shot-map.webp" width="600" height="1304" alt="The level map winding through Bishop Valley" loading="lazy"></div><figcaption>Travel the map and rebuild every land you free.</figcaption></figure>
+  </div>
+</div></section>
+</main>
+<dialog class="cinema" id="cinema" aria-label="Gambit Blast trailer"><video id="trailer" src="assets/trailer.mp4" poster="assets/trailer.jpg" preload="none" playsinline controls></video><button type="button" id="close" aria-label="Close trailer">×</button></dialog>
+<footer class="end"><div class="wrap">
+  <img src="assets/icon.png" width="180" height="180" alt="">
+  <p class="grow">Gambit Blast is free to play, with ads and optional purchases.<small>© 2026 Hakan Ertas</small></p>
+  <nav><a href="support.html">Support</a><a href="privacy.html">Privacy Policy</a></nav>
+</div></footer>
+<script>
+(() => {
+  const $ = id => document.getElementById(id), video = $('trailer'), cinema = $('cinema');
+  document.querySelectorAll('[data-play]').forEach(b => b.onclick = () => { cinema.showModal(); video.currentTime = 0; video.play().catch(() => {}); });
+  $('close').onclick = () => cinema.close(); video.onended = () => cinema.close();
+  cinema.onclick = e => { if (e.target === cinema) cinema.close(); };
+  cinema.onclose = () => video.pause();
+
+  // The attacker stands on row 4, column 3. Lines stop at the first enemy, knights jump.
+  const R = 4, C = 3, ORTH = [[-1,0],[1,0],[0,-1],[0,1]], DIAG = [[-1,-1],[-1,1],[1,-1],[1,1]];
+  const L = [[-2,-1],[-2,1],[2,-1],[2,1],[-1,-2],[-1,2],[1,-2],[1,2]];
+  const PIECES = {
+    pawn:   { step: [[-1,-1],[-1,1]], foes: [[3,2],[3,4],[2,3],[1,1],[1,5],[4,6]], says: 'Pawns strike the two squares diagonally ahead.' },
+    knight: { step: L, foes: [[2,2],[2,4],[3,1],[3,5],[5,5],[3,3],[4,1],[0,3]], says: 'Knights leap in an L and jump over everything.' },
+    bishop: { ray: DIAG, foes: [[1,0],[1,6],[6,1],[5,4],[2,3],[4,5]], says: 'Bishops slice the diagonals and break armor.' },
+    rook:   { ray: ORTH, foes: [[0,3],[4,0],[4,6],[6,3],[2,1],[2,5]], says: 'Rooks blast straight down their row and column.' },
+    queen:  { ray: [...ORTH, ...DIAG], foes: [[0,3],[4,0],[4,6],[1,0],[2,5],[6,1],[6,5],[6,3],[2,2],[1,4]], says: 'The queen hits in every direction at once.' }
+  };
+  const inside = (y, x) => y >= 0 && x >= 0 && y < 7 && x < 7, grid = $('grid'), rays = $('rays'), buttons = [...document.querySelectorAll('.picker button')];
+  function show(name) {
+    const p = PIECES[name], btn = buttons.find(b => b.dataset.p === name), color = btn.style.getPropertyValue('--c'), foe = (y, x) => p.foes.some(f => f[0] === y && f[1] === x);
+    const reach = new Set(), hits = new Set(), paths = [];
+    for (const [a, b] of p.step || []) if (inside(R + a, C + b)) { reach.add([R + a, C + b].join()); if (foe(R + a, C + b)) { hits.add([R + a, C + b].join()); paths.push(p.step === L ? [[R, C], Math.abs(a) === 2 ? [R + a, C] : [R, C + b], [R + a, C + b]] : [[R, C], [R + a, C + b]]); } }
+    for (const [a, b] of p.ray || []) for (let k = 1; inside(R + a * k, C + b * k); k++) { const y = R + a * k, x = C + b * k; reach.add([y, x].join()); if (foe(y, x)) { hits.add([y, x].join()); paths.push([[R, C], [y, x]]); break; } }
+    buttons.forEach(b => b.setAttribute('aria-pressed', b === btn)); grid.style.setProperty('--c', color); $('says').textContent = p.says;
+    let cells = ''; for (let y = 0; y < 7; y++) for (let x = 0; x < 7; x++) { const k = [y, x].join(), me = y === R && x === C; cells += `<div class="sq${reach.has(k) ? ' on' : ''}${me ? ' me' : ''}${hits.has(k) ? ' hit' : ''}">${me ? `<img src="assets/${name}.webp" alt="">` : foe(y, x) ? '<img src="assets/foe.webp" alt="">' : ''}</div>`; }
+    grid.innerHTML = cells;
+    const d = paths.map(q => 'M' + q.map(([y, x]) => (x + .5) + ' ' + (y + .5)).join('L'));
+    rays.innerHTML = d.map(s => `<path pathLength="1" d="${s}" stroke="${color}" stroke-width=".2"/><path pathLength="1" d="${s}" stroke="#fff" stroke-width=".08"/>`).join('');
+  }
+  buttons.forEach(b => b.onclick = () => show(b.dataset.p));
+  show('knight');
+  new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { show('knight'); o.disconnect(); } }, { threshold: .5 }).observe(document.querySelector('.board'));
+})();
+</script>
+</body></html>
