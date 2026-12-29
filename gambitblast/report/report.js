@@ -1,7 +1,7 @@
 /* Oyuncu raporu. Bu dosyada ve sitede oyuncu verisi YOKTUR: sayfa, giriş yapan Google hesabının kendi BigQuery izniyle okur.
  * İzni olmayan hesap hiçbir şey göremez (Google Cloud > IAM). Giriş anahtarı yalnızca sayfa açıkken bellekte durur.
  * tools/rapor.js aynı kodu Mac'te kullanır. */
-const CLIENT_ID = ''; // Google Cloud > Clients > Web application (gizli değildir)
+const CLIENT_ID = '650362862540-bv9su5l3mhg0ii4ee60n0l6o2fvrho5j.apps.googleusercontent.com'; // Google Cloud > Clients > Web application (gizli değildir)
 const PROJECT = 'gambit-blast-480f5', SCOPE = 'https://www.googleapis.com/auth/bigquery.readonly', LIMIT = 50000;
 const API = `https://bigquery.googleapis.com/bigquery/v2/projects/${PROJECT}`;
 
