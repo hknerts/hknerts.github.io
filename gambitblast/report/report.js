@@ -16,7 +16,7 @@ async function load(t, days) {
   const id = ds.datasetReference.datasetId, tables = ((await call(t, `/datasets/${id}/tables?maxResults=1000`)).tables || []).map(x => x.tableReference.tableId).filter(x => /^events_\d{8}$/.test(x));
   if (!tables.length) return null;
   const from = new Date(Date.now() - days * 864e5).toISOString().slice(0, 10).replace(/-/g, '');
-  const query = `SELECT CAST(event_timestamp AS STRING), event_name, user_pseudo_id, platform, device.mobile_model_name, geo.country, app_info.version,
+  const query = `SELECT CAST(event_timestamp AS STRING), event_name, user_pseudo_id, platform, device.mobile_model_name, geo.country, app_info.version, user_id,
     TO_JSON_STRING(ARRAY(SELECT AS STRUCT key AS k, COALESCE(value.string_value, CAST(value.int_value AS STRING), CAST(value.double_value AS STRING), CAST(value.float_value AS STRING)) AS v
       FROM UNNEST(event_params) WHERE NOT REGEXP_CONTAINS(key, r'^(ga_|firebase_|engag)')))
     FROM \`${PROJECT}.${id}.events_*\` WHERE _TABLE_SUFFIX BETWEEN '${from}' AND '99999999' AND user_pseudo_id IS NOT NULL
@@ -28,7 +28,7 @@ async function load(t, days) {
     if (r.jobComplete && !r.pageToken) break;
     r = await call(t, `/queries/${job}?location=${ds.location}&timeoutMs=60000&maxResults=10000${r.pageToken ? '&pageToken=' + encodeURIComponent(r.pageToken) : ''}`);
   }
-  return rows.map(x => x.f.map(c => c.v)).map(([ts, name, user, platform, model, country, ver, p]) => ({ at: Math.floor(ts / 1000), name, user, platform, model, country, ver, p: Object.fromEntries(JSON.parse(p).map(q => [q.k, q.v])) })).reverse();
+  return rows.map(x => x.f.map(c => c.v)).map(([ts, name, user, platform, model, country, ver, uid, p]) => ({ at: Math.floor(ts / 1000), name, user, platform, model, country, ver, uid, p: Object.fromEntries(JSON.parse(p).map(q => [q.k, q.v])) })).reverse();
 }
 
 const PRODUCT = { gm_starter: 'Starter Pack', gm_bundle_knight: 'Knight Bundle', gm_bundle_king: 'King Bundle', gm_helper: 'Helper Pack', gm_boss_pack: 'Boss Pack', gm_vault: 'Royal Vault', gm_vault_big: 'Big Royal Vault', gm_royal_pass: 'Royal Pass', gm_noads: 'Remove Ads', gm_noads_bundle: 'No Ads Bundle', gm_road_1: 'Treasure Road, Step 1', gm_road_2: 'Treasure Road, Step 2', gm_road_3: 'Treasure Road, Step 3' };
@@ -70,14 +70,16 @@ function rowsOf(events) {
   return out;
 }
 function build(events, days, sample) {
-  const by = new Map(), levels = {};
+  // One player = every install (user_pseudo_id) that shares a player number (user_id, kept in the cloud save).
+  const by = new Map(), levels = {}, up = new Map(), root = x => { while (up.has(x)) x = up.get(x); return x; };
+  for (const e of events) if (e.uid) { const a = root('i' + e.user), b = root('u' + e.uid); if (a !== b) up.set(a, b); }
   for (const e of events) {
-    if (!by.has(e.user)) by.set(e.user, []); by.get(e.user).push(e);
-    if (e.name === 'level_end' && e.p.replay !== '1') { const l = levels[e.p.level] = levels[e.p.level] || { n: +e.p.level, win: 0, lose: 0, who: new Set() }; e.p.success === '1' ? l.win++ : (l.lose++, l.who.add(e.user)); }
+    const who = root('i' + e.user); if (!by.has(who)) by.set(who, []); by.get(who).push(e);
+    if (e.name === 'level_end' && e.p.replay !== '1') { const l = levels[e.p.level] = levels[e.p.level] || { n: +e.p.level, win: 0, lose: 0, who: new Set() }; e.p.success === '1' ? l.win++ : (l.lose++, l.who.add(who)); }
   }
-  const players = [...by].map(([id, ev], i) => { // no: order of first appearance
+  const players = [...by.values()].map((ev, i) => { // no: order of first appearance
     const z = ev[ev.length - 1], rows = rowsOf(ev), bal = rows.filter(r => r.bal !== undefined).pop(), lv = Math.max(0, ...ev.filter(e => /^level_/.test(e.name)).map(e => +e.p.level || 0));
-    return { id, no: i + 1, model: z.model, platform: z.platform, country: z.country, ver: z.ver, last: z.at, bal: bal ? bal.bal : null, level: lv, rows };
+    return { ids: [...new Set(ev.map(e => e.user))].reverse(), no: i + 1, model: z.model, platform: z.platform, country: z.country, ver: z.ver, last: z.at, bal: bal ? bal.bal : null, level: lv, rows };
   }).sort((a, b) => b.last - a.last);
   return { made: Date.now(), days, sample, cut: events.length >= LIMIT, first: events.length ? events[0].at : 0, last: events.length ? events[events.length - 1].at : 0, players,
     levels: Object.values(levels).filter(l => l.lose).map(l => ({ n: l.n, win: l.win, lose: l.lose, who: l.who.size })).sort((a, b) => b.lose - a.lose || a.n - b.n).slice(0, 10) };
@@ -92,9 +94,9 @@ $('when').textContent='Updated: '+tm(D.made)+(D.last?' · Events from '+tm(D.fir
 const note=t=>$('notes').append(el('p',t,'note'));if(D.sample)note('This is a SAMPLE. These players and purchases are made up.');if(D.cut)note('Too many events: only the newest '+LIMIT+' are shown.');
 for(const [t,v] of [['Players',n(D.players.length)],['Purchases',n(paid.length)],['Amount paid',Object.entries(rev).map(([c,v])=>money(v,c)).join(' + ')||'0'],['Coins spent',n(-all.filter(r=>r.d<0).reduce((a,r)=>a+r.d,0))]]){const c=el('div',undefined,'card');c.append(el('b',v),el('span',t,'soft'));$('sum').append(c)}
 
-function list(){const q=$('q').value.trim().toLowerCase();$('list').textContent='';const f=D.players.filter(p=>!q||[p.id,p.model,p.country,'player '+p.no].join(' ').toLowerCase().includes(q));
+function list(){const q=$('q').value.trim().toLowerCase();$('list').textContent='';const f=D.players.filter(p=>!q||[...p.ids,p.model,p.country,'player '+p.no].join(' ').toLowerCase().includes(q));
  for(const p of f){const b=el('button'),buys=p.rows.filter(r=>r.k==='buy').length;b.append(el('div','Player '+p.no+(buys?' · '+buys+(buys===1?' purchase':' purchases'):'')),el('div',[p.model,p.country].filter(Boolean).join(', ')||'?','soft'));b.setAttribute('aria-pressed',p===cur);b.onclick=()=>{cur=p;draw()};$('list').append(b)}if(!f.length)$('list').append(el('p','No player found.','soft'))}
-function draw(){list();$('tabs').textContent='';$('rows').textContent='';if(!cur)return;$('pname').textContent='Player '+cur.no+(cur.bal===null?'':': '+n(cur.bal)+' coins left');$('pinfo').textContent=[cur.model,cur.country,cur.ver&&'version '+cur.ver,cur.level&&'highest level '+cur.level,'last event '+tm(cur.last)].filter(Boolean).join(' · ');$('pid').textContent='Analytics ID: '+cur.id;
+function draw(){list();$('tabs').textContent='';$('rows').textContent='';if(!cur)return;$('pname').textContent='Player '+cur.no+(cur.bal===null?'':': '+n(cur.bal)+' coins left');$('pinfo').textContent=[cur.model,cur.country,cur.ver&&'version '+cur.ver,cur.level&&'highest level '+cur.level,'last event '+tm(cur.last)].filter(Boolean).join(' · ');$('pid').textContent='Analytics ID: '+cur.ids.join(', ')+(cur.ids.length>1?' ('+cur.ids.length+' installs of the same player)':'');
  for(const [k,t] of [['gold','Coins and purchases'],['all','Everything']]){const b=el('button',t);b.setAttribute('aria-pressed',tab===k);b.onclick=()=>{tab=k;draw()};$('tabs').append(b)}
  const rs=cur.rows.filter(r=>tab==='all'||r.k!=='other').reverse();for(const r of rs){const tr=el('tr',undefined,r.k==='buy'?'buy':'');tr.append(el('td',tm(r.at)),el('td',(r.k==='buy'&&r.id?'Purchased ':'')+r.text+(r.price?', '+money(r.price,r.cur):'')+(r.test?' (test)':'')),el('td',r.d===undefined?'':(r.d>0?'+':'−')+n(Math.abs(r.d)),'num '+(r.d>0?'plus':'minus')),el('td',r.bal===undefined?'':n(r.bal),'num'));$('rows').append(tr)}
  if(!rs.length){const td=el('td','No coin events for this player. Try "Everything".');td.colSpan=4;const tr=el('tr');tr.append(td);$('rows').append(tr)}}
