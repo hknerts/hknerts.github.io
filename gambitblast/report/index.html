@@ -1,6 +1,6 @@
-<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://accounts.google.com/gsi/client; connect-src https://bigquery.googleapis.com https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; style-src 'unsafe-inline' https://accounts.google.com/gsi/style; img-src 'self'; base-uri 'none'; form-action 'none'">
-<title>Gambit Blast oyuncu raporu</title><style>
+<title>Gambit Blast player report</title><style>
 :root{--bg:#f3eefa;--card:#fffdf8;--ink:#3b2a56;--soft:#6d5f86;--line:#e4dbf0;--main:#6b3fb0;--plus:#1c7a3f;--minus:#b3362f;--buy:#fff1c9}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,system-ui,sans-serif}main{max-width:1120px;margin:auto;padding:28px 20px 60px}
 h1{font-size:26px;margin:0}h2{font-size:18px;margin:0 0 10px}p{margin:4px 0}.soft{color:var(--soft);font-size:14px}.note{background:var(--buy);border-radius:10px;padding:10px 14px;margin:14px 0}
@@ -12,12 +12,12 @@ input{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);bor
 button:focus-visible,input:focus-visible{outline:3px solid #b58cf0;outline-offset:1px}.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%}th{text-align:left;font-size:14px;color:var(--soft);font-weight:600}th,td{padding:9px 10px;border-bottom:1px solid var(--line)}
 .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}td:first-child{white-space:nowrap}tr.buy td{background:var(--buy);font-weight:600}.plus{color:var(--plus)}.minus{color:var(--minus)}#pid{word-break:break-all}[hidden]{display:none!important}#login{max-width:420px;margin:12vh auto 0;text-align:center;padding:32px 24px}#login img{width:88px;height:88px;border-radius:20px}#go{font:inherit;font-weight:600;padding:12px 22px;margin-top:18px;border:0;border-radius:12px;background:var(--main);color:#fff;cursor:pointer}#go:disabled{opacity:.6}#msg{min-height:24px;margin-top:14px}#bar{justify-content:flex-end;margin:0}
 </style></head><body><main>
-<section class="card" id="login"><img src="../assets/icon.png" alt=""><h1>Oyuncu raporu</h1><p class="soft">Yalnızca izinli Google hesapları görebilir.</p><button id="go">Google ile giriş yap</button><p id="msg" role="status"></p></section>
-<div class="tabs" id="bar" hidden><button id="again">Yenile</button><button id="out">Çıkış</button></div>
+<section class="card" id="login"><img src="../assets/icon.png" alt=""><h1>Player report</h1><p class="soft">Only approved Google accounts can see it.</p><button id="go">Sign in with Google</button><p id="msg" role="status"></p></section>
+<div class="tabs" id="bar" hidden><button id="again">Refresh</button><button id="out">Sign out</button></div>
 <div id="report" hidden>
-<h1>Gambit Blast oyuncu raporu</h1><p class="soft" id="when"></p><div id="notes"></div><section class="sum" id="sum"></section><p class="soft">Android test kartı satın almaları burada gerçek satış gibi görünür. Kesin gelir için mağaza raporlarına bak.</p>
-<div class="two"><section class="card"><h2>Oyuncular</h2><input id="q" type="search" placeholder="Analytics ID, model, ülke" aria-label="Oyuncu ara"><div id="list"></div></section>
-<section class="card"><h2 id="pname"></h2><p class="soft" id="pinfo"></p><p class="soft" id="pid"></p><div class="tabs" id="tabs"></div><div class="wrap"><table><thead><tr><th>Zaman</th><th>Ne oldu</th><th class="num">Altın</th><th class="num">Kalan</th></tr></thead><tbody id="rows"></tbody></table></div></section></div>
-<section class="card" style="margin-top:16px"><h2>En çok kaybedilen bölümler</h2><div class="wrap"><table><thead><tr><th>Bölüm</th><th class="num">Kaybetme</th><th class="num">Kazanma</th><th class="num">Kaybeden oyuncu</th></tr></thead><tbody id="levels"></tbody></table></div></section>
+<h1>Gambit Blast player report</h1><p class="soft" id="when"></p><div id="notes"></div><section class="sum" id="sum"></section><p class="soft">Android test card purchases look like real sales here. For exact revenue, check the store reports.</p>
+<div class="two"><section class="card"><h2>Players</h2><input id="q" type="search" placeholder="Analytics ID, model, country" aria-label="Search players"><div id="list"></div></section>
+<section class="card"><h2 id="pname"></h2><p class="soft" id="pinfo"></p><p class="soft" id="pid"></p><div class="tabs" id="tabs"></div><div class="wrap"><table><thead><tr><th>Time</th><th>What happened</th><th class="num">Coins</th><th class="num">Balance</th></tr></thead><tbody id="rows"></tbody></table></div></section></div>
+<section class="card" style="margin-top:16px"><h2>Most lost levels</h2><div class="wrap"><table><thead><tr><th>Level</th><th class="num">Losses</th><th class="num">Wins</th><th class="num">Players who lost</th></tr></thead><tbody id="levels"></tbody></table></div></section>
 </div>
-</main><script src="https://accounts.google.com/gsi/client" async></script><script src="report.js?v=2"></script></body></html>
+</main><script src="https://accounts.google.com/gsi/client" async></script><script src="report.js?v=3"></script></body></html>
