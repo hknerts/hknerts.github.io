@@ -1,7 +1,7 @@
 /* Player report. This file and this site hold NO player data: the page reads BigQuery with the permission of the Google account that signs in.
  * An account without permission sees nothing (Google Cloud > IAM). The access token stays in memory while the page is open.
  * The last result is kept in this browser only, so opening the page costs no query. Only Refresh asks BigQuery. Sign out deletes it.
- * tools/rapor.js uses the same code on the Mac. After a change, raise ?v= in index.html. */
+ * tools/report.js uses the same code on the Mac. After a change, raise ?v= in index.html. */
 const CLIENT_ID = '650362862540-bv9su5l3mhg0ii4ee60n0l6o2fvrho5j.apps.googleusercontent.com'; // Google Cloud > Clients > Web application (not a secret)
 const PROJECT = 'gambit-blast-480f5', SCOPE = 'https://www.googleapis.com/auth/bigquery.readonly', LIMIT = 50000;
 const API = `https://bigquery.googleapis.com/bigquery/v2/projects/${PROJECT}`;
